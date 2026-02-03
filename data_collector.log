@@ -1,0 +1,18 @@
+2026-01-31 01:43:05,068 - INFO - Starting data collector...
+2026-01-31 01:43:05,150 - WARNING - Attempt 1 failed: HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /data (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000002A5B344DE90>: Failed to resolve 'api.example.com' ([Errno 11001] getaddrinfo failed)"))
+2026-01-31 01:43:10,186 - WARNING - Attempt 2 failed: HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /data (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000002A5B344FD90>: Failed to resolve 'api.example.com' ([Errno 11001] getaddrinfo failed)"))
+2026-01-31 01:43:15,232 - WARNING - Attempt 3 failed: HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /data (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000002A5B344FB50>: Failed to resolve 'api.example.com' ([Errno 11001] getaddrinfo failed)"))
+2026-01-31 01:43:15,232 - ERROR - All attempts failed.
+2026-01-31 01:43:15,232 - ERROR - No data retrieved. Collector stopped.
+2026-01-31 01:43:16,731 - INFO - Starting data collector...
+2026-01-31 01:43:16,752 - WARNING - Attempt 1 failed: HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /data (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001FB7E8EDD50>: Failed to resolve 'api.example.com' ([Errno 11001] getaddrinfo failed)"))
+2026-01-31 01:43:21,770 - WARNING - Attempt 2 failed: HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /data (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001FB7E8EFC50>: Failed to resolve 'api.example.com' ([Errno 11001] getaddrinfo failed)"))
+2026-01-31 01:43:26,800 - WARNING - Attempt 3 failed: HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /data (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x000001FB7E8EF950>: Failed to resolve 'api.example.com' ([Errno 11001] getaddrinfo failed)"))
+2026-01-31 01:43:26,801 - ERROR - All attempts failed.
+2026-01-31 01:43:26,801 - ERROR - No data retrieved. Collector stopped.
+2026-01-31 01:43:43,427 - INFO - Starting data collector...
+2026-01-31 01:43:43,463 - WARNING - Attempt 1 failed: HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /data (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000027BC2F3DD50>: Failed to resolve 'api.example.com' ([Errno 11001] getaddrinfo failed)"))
+2026-01-31 01:43:48,485 - WARNING - Attempt 2 failed: HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /data (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000027BC2F3FC50>: Failed to resolve 'api.example.com' ([Errno 11001] getaddrinfo failed)"))
+2026-01-31 01:43:53,501 - WARNING - Attempt 3 failed: HTTPSConnectionPool(host='api.example.com', port=443): Max retries exceeded with url: /data (Caused by NameResolutionError("<urllib3.connection.HTTPSConnection object at 0x0000027BC2F3F950>: Failed to resolve 'api.example.com' ([Errno 11001] getaddrinfo failed)"))
+2026-01-31 01:43:53,504 - ERROR - All attempts failed.
+2026-01-31 01:43:53,504 - ERROR - No data retrieved. Collector stopped.

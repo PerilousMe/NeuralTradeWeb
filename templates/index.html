@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor110 | Financial Terminal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { background: radial-gradient(circle at top left, hsl(294, 98%, 17%), #031e5f); color: #e2e8f0; font-family: 'Segoe UI', sans-serif; min-height: 100vh; }
+        .glass-panel { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .text-gold { color: #fbbf24; }
+        .border-gold { border-color: #fbbf24; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <nav class="glass-panel z-50 h-16 shrink-0">
+        <div class="container mx-auto px-6 h-full flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center text-white font-bold">M</div>
+                <h1 class="text-xl font-bold text-white">MONITOR<span class="text-gold">110</span></h1>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="text-right hidden sm:block"><p class="text-[10px] text-slate-400">USER</p><p class="text-xs font-bold text-white">Kuldeep</p></div>
+                <div class="w-9 h-9 rounded-full bg-gold text-black flex items-center justify-center font-bold text-xs">KD</div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex flex-grow overflow-hidden p-6 gap-6 container mx-auto max-w-7xl">
+        
+        <div class="w-3/4 flex flex-col gap-6 overflow-y-auto scrollbar-hide pr-2">
+            
+            <div class="glass-panel p-6 rounded-xl">
+                <form method="POST" class="flex gap-4">
+                    <input type="text" name="company" placeholder="Search Ticker (e.g. RELIANCE, BTC)..." required 
+                           class="flex-grow bg-slate-900/50 text-white p-3 border border-slate-600 rounded-lg focus:border-gold outline-none transition-all">
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-8 rounded-lg transition">SCAN</button>
+                </form>
+                {% if error %}<p class="text-red-400 text-xs mt-3">⚠️ {{ error }}</p>{% endif %}
+            </div>
+
+            {% if company %}
+            <div class="glass-panel p-6 rounded-xl border-l-4 border-gold">
+                <h3 class="text-gold text-xs font-bold uppercase mb-2">⚡ AI Insight</h3>
+                <p class="text-lg text-white font-light leading-relaxed">"{{ insight }}"</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6">
+                <div class="glass-panel p-4 rounded-xl">
+                    <h3 class="text-slate-400 text-xs uppercase font-bold mb-2">Sentiment Trend</h3>
+                    <div class="h-40"><canvas id="sentimentChart"></canvas></div>
+                </div>
+                <div class="glass-panel p-4 rounded-xl">
+                    <h3 class="text-slate-400 text-xs uppercase font-bold mb-2">Volume Pressure</h3>
+                    <div class="h-40"><canvas id="volumeChart"></canvas></div>
+                </div>
+            </div>
+
+            <div class="glass-panel p-4 rounded-xl text-center flex justify-between items-center px-12">
+                <span class="text-slate-400 text-sm uppercase font-bold">Market Velocity</span>
+                <span class="text-4xl font-bold {{ 'text-red-400' if spike > 1.5 else 'text-emerald-400' }}">{{ spike }}x</span>
+            </div>
+
+            {% else %}
+            <div class="glass-panel p-12 rounded-xl text-center opacity-50 flex flex-col items-center justify-center h-64">
+                <div class="text-6xl mb-4">📡</div>
+                <h2 class="text-xl font-bold text-white">System Ready</h2>
+                <p class="text-slate-400">Enter a symbol above to activate the signal engine.</p>
+            </div>
+            {% endif %}
+
+            <h3 class="text-white font-bold text-lg mt-2 border-l-4 border-blue-500 pl-3">Live Market Wire</h3>
+            <div class="grid grid-cols-2 gap-4 pb-8">
+                {% for article in news %}
+                <div class="glass-panel p-4 rounded-lg hover:bg-slate-800/50 transition cursor-pointer">
+                    <div class="flex justify-between text-[10px] text-gold mb-2">
+                        <span>{{ article.source }}</span><span>{{ article.timestamp }}</span>
+                    </div>
+                    <p class="text-sm text-slate-200 font-medium leading-snug">{{ article.text }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="w-1/4 flex flex-col gap-6 h-full">
+            
+            <div class="glass-panel p-5 rounded-xl flex-grow overflow-hidden">
+                <h3 class="text-sm font-bold text-gold uppercase tracking-widest mb-4 border-b border-white/10 pb-2">⚡ Top Movers</h3>
+                <div class="space-y-3">
+                    {% for stock in movers %}
+                    <div class="flex justify-between items-center p-2 rounded bg-slate-800/40 border border-transparent hover:border-white/10">
+                        <div class="font-bold text-sm text-white">{{ stock.symbol }}</div>
+                        <div class="text-right">
+                            <div class="font-mono text-xs text-slate-300">{{ stock.price }}</div>
+                            <div class="text-[10px] font-bold {{ stock.color }}">{{ stock.pct_str }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="glass-panel p-4 rounded-xl h-1/2 overflow-y-auto scrollbar-hide">
+                <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 text-center border-b border-white/10 pb-2">Indices</h3>
+                <div class="flex flex-col gap-2">
+                    {% for item in market %}
+                    <div class="flex justify-between items-center bg-slate-900/30 p-2 rounded hover:bg-white/5 transition">
+                        <span class="text-xs font-bold text-slate-300">{{ item.name }}</span>
+                        <div class="text-right">
+                            <div class="text-xs font-bold text-white">{{ item.price }}</div>
+                            <div class="text-[9px] {{ item.color }}">{{ item.change }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if company %}
+    <script>
+        // 1. SAFELY PARSE DATA
+        const sentimentRaw = {{ sentiment | tojson }};
+        const volumeRaw = {{ volume | tojson }};
+
+        // 2. EXTRACT KEYS & VALUES
+        const labels = Object.keys(sentimentRaw); // Time stamps
+        const sentimentValues = Object.values(sentimentRaw);
+        const volumeValues = Object.values(volumeRaw);
+
+        // 3. CHART CONFIG
+        const commonOptions = {
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { display: false },
+                y: { display: false, grid: { display: false } }
+            },
+            interaction: {
+                intersect: false,
+                mode: 'index',
+            },
+        };
+
+        // 4. RENDER SENTIMENT
+        new Chart(document.getElementById('sentimentChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Sentiment Score',
+                    data: sentimentValues,
+                    borderColor: '#fbbf24',
+                    backgroundColor: (context) => {
+                        const ctx = context.chart.ctx;
+                        const gradient = ctx.createLinearGradient(0, 0, 0, 200);
+                        gradient.addColorStop(0, 'rgba(251, 191, 36, 0.4)');
+                        gradient.addColorStop(1, 'rgba(251, 191, 36, 0)');
+                        return gradient;
+                    },
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0,
+                    pointHoverRadius: 5
+                }]
+            },
+            options: commonOptions
+        });
+
+        // 5. RENDER VOLUME
+        new Chart(document.getElementById('volumeChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Msg Volume',
+                    data: volumeValues,
+                    backgroundColor: '#3b82f6',
+                    borderRadius: 2,
+                    hoverBackgroundColor: '#60a5fa'
+                }]
+            },
+            options: commonOptions
+        });
+    </script>
+    {% endif %}
+</body>
+</html>
